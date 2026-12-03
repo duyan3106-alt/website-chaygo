@@ -1,0 +1,5 @@
+# Không bao giờ commit file chứa khóa hoặc mật khẩu thật
+.env
+env.js
+node_modules/
+.DS_Store
