@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHAYGO.ORDER · Kiểm thử nghiệp vụ</title>
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <style>
+    body { overflow: auto; padding: 24px; max-width: 820px; margin: auto; }
+  </style>
+</head>
+<body>
+  <div class="ph">
+    <div>
+      <h1>Kiểm thử nghiệp vụ CHAYGO.ORDER</h1>
+      <p class="mu">Chạy trực tiếp bộ kiểm thử ES Modules (không cần build tool).</p>
+    </div>
+    <a class="btn" href="../index.html">← Mở ứng dụng</a>
+  </div>
+  <div id="out" class="pn">Đang chạy kiểm thử...</div>
+  <script type="module">
+    import { getTestResults } from "./business-logic.test.js";
+    const list = getTestResults();
+    const ok = list.filter((r) => r.pass).length;
+    document.getElementById("out").innerHTML =
+      `<div style="margin-bottom:12px"><span class="chip ${ok === list.length ? "ok" : "dg"}">${ok}/${list.length} bài kiểm thử đạt</span></div>` +
+      list
+        .map(
+          (r) =>
+            `<div class="t"><span class="chip ${r.pass ? "ok" : "dg"}">${r.pass ? "Đạt" : "Lỗi"}</span><span style="flex:1">${r.name}${
+              r.error ? `<div class="err">${r.error}</div>` : ""
+            }</span></div>`
+        )
+        .join("");
+  </script>
+</body>
+</html>

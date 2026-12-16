@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Avatar mặc định CHAYGO.ORDER">
+  <rect width="128" height="128" rx="64" fill="#F1EFE8"/>
+  <circle cx="64" cy="48" r="20" fill="#527A63"/>
+  <path d="M28 108c4-20 18-32 36-32s32 12 36 32" fill="#527A63"/>
+  <circle cx="64" cy="64" r="62" fill="none" stroke="#E8E6DF" stroke-width="4"/>
+</svg>
